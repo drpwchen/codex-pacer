@@ -1,6 +1,6 @@
 {
   "name": "codex-pacer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Usage status, budget guard, and pacing verdicts for Codex.",
   "author": {
     "name": "Po-Wei Chen",

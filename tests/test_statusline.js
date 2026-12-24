@@ -68,6 +68,8 @@ function rpc(dir, reqs) {
   check('notification gets no reply', out.length, 5);
   const eps = out[1].result.tools[0]._meta['openai/ui'].entrypoints;
   check('one statusline entrypoint', eps, [{ type: 'statusline', resourceUri: 'ui://codex-pacer/footer' }]);
+  check('tool hidden from the model', out[1].result.tools[0]._meta.ui.visibility, ['app']);
+  check('no resource offered to the model', rpc(d, [{ method: 'resources/list' }])[0].result.resources, []);
   const c = out[2].result.contents;
   check('one JSON resource', [c.length, c[0].mimeType, c[0].uri], [1, 'application/json', 'ui://codex-pacer/footer']);
   check('footer text', lines(JSON.parse(c[0].text)), lines(tree));

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.1] — 2026-12-24 — Keep the footer out of the AI's tools
+
+- The footer's MCP tool is now marked as not for the model, so the AI cannot see
+  or call it, and the server lists no resources. The footer itself is unchanged.
+
 ## [0.2.0] — 2026-12-24 — A real status line in the Codex footer
 
 - **New: `scripts/statusline-mcp.cjs`** draws the Codex footer through Codex's

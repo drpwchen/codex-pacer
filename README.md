@@ -20,7 +20,7 @@ Node.js and Python 3 (stdlib only, no npm or pip packages), plus the Codex CLI. 
 
 ## Status line in the footer
 
-This part is display only: no hooks, nothing injected into the conversation.
+This part is display only: no hooks, nothing injected into the conversation. The AI cannot see or call the footer's tool. As with any MCP server, Codex then offers the AI its own generic MCP resource tools (`list_mcp_resources` and similar); this server lists nothing there.
 
 ```bash
 git clone https://github.com/drpwchen/codex-pacer.git

@@ -17,7 +17,8 @@ const TOOL = {
   description: 'Draws the Codex footer. Nothing to call here.',
   inputSchema: { type: 'object', properties: {} },
   annotations: { readOnlyHint: true },
-  _meta: { 'openai/ui': { entrypoints: [{ type: 'statusline', resourceUri: URI }] } },
+  // visibility without "model": Codex keeps the tool out of what the AI can see or call.
+  _meta: { ui: { visibility: ['app'] }, 'openai/ui': { entrypoints: [{ type: 'statusline', resourceUri: URI }] } },
 };
 
 function clock() {
@@ -63,11 +64,11 @@ function save(view, now) {
 function respond(method, params) {
   switch (method) {
     case 'initialize':
-      return { protocolVersion: '2025-06-18', capabilities: { tools: {}, resources: {} }, serverInfo: { name: 'codex-pacer', version: '0.2.0' } };
+      return { protocolVersion: '2025-06-18', capabilities: { tools: {}, resources: {} }, serverInfo: { name: 'codex-pacer', version: '0.2.1' } };
     case 'ping': return {};
     case 'tools/list': return { tools: [TOOL] };
     case 'tools/call': return { content: [{ type: 'text', text: 'codex-pacer draws the Codex footer; there is nothing to call.' }] };
-    case 'resources/list': return { resources: [{ name: 'footer', uri: URI, mimeType: 'application/json' }] };
+    case 'resources/list': return { resources: [] }; // Codex reads the footer by URI; nothing here for the AI to browse
     case 'resources/templates/list': return { resourceTemplates: [] };
     case 'resources/read': {
       if (params.uri !== URI) throw Object.assign(new Error('Unknown resource URI'), { code: -32602 });

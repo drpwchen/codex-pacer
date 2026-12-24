@@ -20,7 +20,7 @@ Refactor auth middle… │ 5h ▓▓▓┃░░░ 42%·2h54m │ 7d ▓▓▓
 
 ## 畫面最下面的狀態列
 
-這一部分只有顯示：不裝 hook，也不會插話進對話。
+這一部分只有顯示：不裝 hook，也不會插話進對話，AI 看不到也叫不到它的工具。和加任何 MCP server 一樣，Codex 會給 AI 自己通用的 MCP 資源工具（`list_mcp_resources` 這類）；本程式在那裡不列任何東西。
 
 ```bash
 git clone https://github.com/drpwchen/codex-pacer.git
