@@ -1,5 +1,14 @@
 {
   "display": "bar",
+  "topic": true,
+  "topic_chars": 20,
+  "context": true,
+  "context_display": "tokens",
+  "context_yellow": 200000,
+  "context_red": 400000,
+  "model": true,
+  "bar_width": 6,
+  "tier": "auto",
   "guard": {
     "soft_pct": 85,
     "hard_pct": 93,

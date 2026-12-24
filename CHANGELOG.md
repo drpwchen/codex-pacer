@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.0] — 2026-12-24 — A real status line in the Codex footer
+
+- **New: `scripts/statusline-mcp.cjs`** draws the Codex footer through Codex's
+  official custom status line (`/statusline` → Choose a status line provider).
+  Same fields, order and look as claude-pacer: topic, 5h, 7d (bar, `┃`, percent,
+  time to reset), Ctx, model·effort. Display only; no hooks needed. The README
+  used to say this was impossible, which is no longer true.
+- **Fixed: context could read far above 100%** (407% was seen). It added up every
+  call in the thread; it now shows what is in the context window, the same
+  number as Codex's `/status`.
+- `pacer.cjs` prints the same line as the footer and fills in the topic, model
+  and effort by itself.
+- **Fixed: `usage-verdict.py` could answer from months-old numbers.** The plugin
+  hook and the manual command save to different folders; the verdict now reads
+  the newer one, and answers NO-DATA when the saved window ended long ago.
+- `CODEX_HOME` is respected everywhere.
+- Add `tests/test_statusline.js`.
+
 ## [0.1.3] — 2026-11-14 — Docs: README quality pass
 
 - README: added Requirements & cost, a Quickstart with expected results, a support line, Limitations, a related-tools line and a toolbox link; footer Support section.
